@@ -271,7 +271,7 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="badge"><span class="dot"></span> Desktop Client v1.1.0 &middot; Live Server Updates</div>
+      <div class="badge"><span class="dot"></span> Desktop Client v1.1.1 &middot; Live Server Updates</div>
       <h1>Download Stickline</h1>
       <p class="sub">
         Native desktop client for Windows, macOS, and Linux — dedicated fullscreen window,
@@ -316,18 +316,18 @@
         </div>
         <p class="meta">Disk image (.dmg) &middot; Apple Silicon &amp; Intel</p>
         <div class="dl-stack">
-          <a class="dl-btn" href="https://github.com/Maxteabag/stickline-releases/releases/download/v1.1.0/Stickline-1.1.0-mac-arm64.dmg">
+          <a class="dl-btn" href="https://github.com/Maxteabag/stickline-releases/releases/download/v1.1.1/Stickline-1.1.1-mac-arm64.dmg">
             <span>Apple Silicon (M1&ndash;M4)</span>
-            <span class="dl-size">116 MB</span>
+            <span class="dl-size">115 MB</span>
           </a>
-          <a class="dl-btn" href="https://github.com/Maxteabag/stickline-releases/releases/download/v1.1.0/Stickline-1.1.0-mac-x64.dmg">
+          <a class="dl-btn" href="https://github.com/Maxteabag/stickline-releases/releases/download/v1.1.1/Stickline-1.1.1-mac-x64.dmg">
             <span>Intel Mac (x64)</span>
-            <span class="dl-size">120 MB</span>
+            <span class="dl-size">121 MB</span>
           </a>
         </div>
         <p class="note">
-          Open the <code>.dmg</code> and drag Stickline to Applications. Because this pilot build is unsigned,
-          on first launch right-click &rarr; <strong>Open</strong> (or run <code>xattr -cr /Applications/Stickline.app</code>).
+          Open the <code>.dmg</code> and drag Stickline to Applications. Because this pilot build is not Apple-notarized yet,
+          run <code>xattr -cr /Applications/Stickline.app</code> once in Terminal before opening (or click <strong>Open Anyway</strong> in System Settings &rarr; Privacy &amp; Security).
         </p>
       </article>
 
@@ -368,16 +368,16 @@
     </section>
 
     <details>
-      <summary>SHA-256 Checksums (v1.1.0)</summary>
+      <summary>SHA-256 Checksums</summary>
       <pre>604af80ea97f2997cabe046ceed4d4ba5537fed94e668b5824d2af80abcb6cf3  Stickline-1.1.0-win-x64.exe
-c3327be299709dbfb321cafd70b6af138ab4b403921f4ba63013288667935922  Stickline-1.1.0-mac-arm64.dmg
-4d546ea3b087b6931ab03764eee71cad6cb2d348b0fb16b826447ba051a57728  Stickline-1.1.0-mac-x64.dmg
+0152986a20d63e3289d118c3362f767c2f73ae6c1f7b4d358b907499deaf3664  Stickline-1.1.1-mac-arm64.dmg
+f3a3dd342f1294ad4a7ede3a4546737deb87f9315827e2650f33b9cb64566f16  Stickline-1.1.1-mac-x64.dmg
 a07e3fe1b8128bd87228d17c50d3af21a07a73304577674202b4bee63e504ed5  Stickline-1.1.0-linux-x86_64.AppImage</pre>
     </details>
 
     <footer>
-      Stickline v1.1.0 &middot;
-      <a href="https://github.com/Maxteabag/stickline-releases/releases/tag/v1.1.0" target="_blank" rel="noopener">All release files on GitHub</a>
+      Stickline Desktop &middot;
+      <a href="https://github.com/Maxteabag/stickline-releases/releases" target="_blank" rel="noopener">All release files on GitHub</a>
       &middot;
       <a href="https://stickline-1v1.peter-w-adams96.workers.dev/?mode=multiplayer" target="_blank" rel="noopener">Web version</a>
     </footer>
@@ -391,7 +391,8 @@ a07e3fe1b8128bd87228d17c50d3af21a07a73304577674202b4bee63e504ed5  Stickline-1.1.
       const isMac = /mac/i.test(plat) || /macintosh|mac os x/i.test(ua);
       const isLinux = (/linux/i.test(plat) || /linux/i.test(ua)) && !/android/i.test(ua);
 
-      const base = "https://github.com/Maxteabag/stickline-releases/releases/download/v1.1.0/";
+      const v110 = "https://github.com/Maxteabag/stickline-releases/releases/download/v1.1.0/";
+      const v111 = "https://github.com/Maxteabag/stickline-releases/releases/download/v1.1.1/";
       const title = document.getElementById("hero-title");
       const desc = document.getElementById("hero-desc");
       const btn = document.getElementById("hero-dl");
@@ -409,7 +410,7 @@ a07e3fe1b8128bd87228d17c50d3af21a07a73304577674202b4bee63e504ed5  Stickline-1.1.
             }
           }
         } catch {}
-        return true; // Default modern Macs to Apple Silicon
+        return true;
       }
 
       if (isWin) {
@@ -417,22 +418,22 @@ a07e3fe1b8128bd87228d17c50d3af21a07a73304577674202b4bee63e504ed5  Stickline-1.1.
         title.textContent = "Download Stickline for Windows";
         desc.textContent = "Portable x64 .exe (106 MB) — launch immediately, automatic live updates.";
         btn.textContent = "Download for Windows (.exe)";
-        btn.href = base + "Stickline-1.1.0-win-x64.exe";
+        btn.href = v110 + "Stickline-1.1.0-win-x64.exe";
       } else if (isMac) {
         document.getElementById("card-mac").classList.add("recommended");
         const arm = detectMacAppleSilicon();
         title.textContent = arm ? "Download Stickline for macOS (Apple Silicon)" : "Download Stickline for macOS (Intel)";
         desc.textContent = arm
-          ? "macOS .dmg for M1–M4 Macs (116 MB) — Intel .dmg is also available below."
-          : "macOS .dmg for Intel Macs (120 MB) — Apple Silicon .dmg is also available below.";
+          ? "macOS .dmg for M1–M4 Macs (115 MB) — Intel .dmg is also available below."
+          : "macOS .dmg for Intel Macs (121 MB) — Apple Silicon .dmg is also available below.";
         btn.textContent = arm ? "Download for macOS (Apple Silicon)" : "Download for macOS (Intel)";
-        btn.href = base + (arm ? "Stickline-1.1.0-mac-arm64.dmg" : "Stickline-1.1.0-mac-x64.dmg");
+        btn.href = v111 + (arm ? "Stickline-1.1.1-mac-arm64.dmg" : "Stickline-1.1.1-mac-x64.dmg");
       } else if (isLinux) {
         document.getElementById("card-linux").classList.add("recommended");
         title.textContent = "Download Stickline for Linux";
         desc.textContent = "Universal x86_64 AppImage (120 MB) — Wayland & X11 ready.";
         btn.textContent = "Download for Linux (.AppImage)";
-        btn.href = base + "Stickline-1.1.0-linux-x86_64.AppImage";
+        btn.href = v110 + "Stickline-1.1.0-linux-x86_64.AppImage";
       }
     })();
   </script>
